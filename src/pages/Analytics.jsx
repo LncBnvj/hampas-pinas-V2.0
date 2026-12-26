@@ -17,7 +17,7 @@ export default function Analytics() {
   }
   const top = Math.max(1, ...(stats?.daily || []).map((d) => d.count))
   return (<div className="analytics">
-    <header><div><h1>Analytics</h1><p>Counts come from your member accounts.</p></div><div><button className="ghost" onClick={load}><Icon name="clock" size={14} />Refresh</button><Link className="ghost" to="/admin"><Icon name="left" size={14} />Back to admin</Link></div></header>
+    <header><div><h1>Analytics</h1></div><div><button className="ghost" onClick={load}><Icon name="clock" size={14} />Refresh</button><Link className="ghost" to="/admin"><Icon name="left" size={14} />Back to admin</Link></div></header>
     {error && <p className="error" role="alert">{error}</p>}
     {!stats && !error && <p>Loading…</p>}
     {stats && <>

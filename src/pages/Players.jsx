@@ -14,7 +14,7 @@ export function Rankings() {
   const [list, bar] = useFilters(user ? sorted : sorted.slice(0, 20), [['league', 'League'], ['pos', 'Position']], 'name', 'Player name')
   const rating = (p) => (user ? <span className="score"><b>{p.rating}</b><i style={{ '--v': `${p.rating}%` }} /></span> : <Locked />)
   return (<div className="rank-page">
-    <PageHero mark="RANKS" eyebrow={`As of ${new Date().toLocaleDateString('en-PH', { month: 'long', year: 'numeric' })}`} title={user ? 'Player Power Ranking' : 'Player Power Ranking · Top 20'} text="Rank numbers follow the filters you choose." />
+    <PageHero mark="RANKS" eyebrow={`As of ${new Date().toLocaleDateString('en-PH', { month: 'long', year: 'numeric' })}`} title={user ? 'Player Power Ranking' : 'Player Power Ranking · Top 20'} />
     <div className="page-body">
       {bar}
       <Podium items={list.filter((p) => p.rank <= 3).map((p) => ({ key: p.id, rank: p.rank, img: p.img, body: <><Link to={`/player/${p.id}`}>{p.name}</Link><small>{p.pos} · {p.team}</small><div className="big">{user ? p.rating : <Locked />}</div></> }))} />

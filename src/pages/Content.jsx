@@ -11,7 +11,7 @@ export function Features() {
   const [list, bar] = useFilters(data.news, [['category', 'Category'], ['league', 'League']], 'title', 'Story title')
   const [lead, ...rest] = list
   return (<div className="mag-page">
-    <PageHero mark="FEATURES" eyebrow="Magazine" title="Features" text="News, analysis and stories from every league." />
+    <PageHero mark="FEATURES" eyebrow="Magazine" title="Features" />
     <div className="page-body">
       {bar}
       {!lead && <p>No stories match.</p>}
@@ -29,7 +29,7 @@ export function Watchlist() {
   const [filtered, bar] = useFilters(data.watchlist, [['league', 'League']], 'name', 'Player or team')
   const list = filtered.filter((w) => !category || w.category === category)
   return (<div className="scout-page">
-    <PageHero mark="SCOUT" eyebrow="Scouting desk" title="Hampas Watchlist" text="Players and teams our scouts are following." />
+    <PageHero mark="SCOUT" eyebrow="Scouting desk" title="Hampas Watchlist" />
     <div className="page-body">
       <div className="chips" role="group" aria-label="Category">{['', ...new Set(data.watchlist.map((w) => w.category))].map((c) => <button key={c} aria-pressed={category === c} onClick={() => setCategory(c)}>{c || 'Everyone'}</button>)}</div>
       {bar}
@@ -53,7 +53,7 @@ export function Transfers() {
   const moves = [...data.transfers].sort((a, b) => String(b.date).localeCompare(String(a.date)))
   const [filtered, bar] = useFilters(moves, [['league', 'League'], ['pos', 'Position']], 'player', 'Player name')
   const list = filtered.filter((t) => !status || t.status === status)
-  return (<div className="move-page"><PageHero mark="MOVES" eyebrow="Off season 2026" title="Transfer Portal" text="Player movements across leagues, newest first." /><div className="page-body">
+  return (<div className="move-page"><PageHero mark="MOVES" eyebrow="Off season 2026" title="Transfer Portal" /><div className="page-body">
     <h2>Latest confirmed</h2>
     <div className="spotlight">{moves.filter((t) => t.status === 'Confirmed').slice(0, 3).map((t) => <article key={t.id}><img src={t.img} alt="" /><h3>{t.player}</h3><small>{t.pos} · {t.date}</small><p><span>{t.from}</span><Icon name="right" /><b>{t.to}</b></p></article>)}</div>
     <h2>All moves</h2>
@@ -122,7 +122,6 @@ export function Request() {
 const VALUES = [['check', 'Accuracy', 'We check names, numbers and sources before we publish.'], ['chart', 'Context', 'Analytics and scouting reports explain what the box score cannot.'], ['news', 'Storytelling', 'Athletes get the recognition they have earned, told with care.'], ['team', 'Community', 'A home for fans, athletes and stakeholders who live the sport.']]
 const PURPOSE = [['flag', 'Mission', 'To deliver professional-grade volleyball coverage, analytics, and storytelling that elevates the sport across all levels.'], ['eye', 'Vision', 'To become the leading digital destination and trusted reference point for the global Filipino volleyball community.'], ['trophy', 'Goal', 'To amplify local talent, foster engaged fandom, and contribute to the long-term growth of Philippine volleyball.']]
 const FEATURES = [['trophy', 'Player and team rankings', 'Compare players by league and position, and clubs by power rating.'], ['flag', 'Alas Watch', 'National squads from U16 to seniors, with coaches and honors.'], ['eye', 'Watchlist', 'Prospects, rising stars and teams our scouts are following.'], ['swap', 'Transfer Portal', 'Confirmed, pending and rumored player movements.']]
-const HOW = [['chart', 'Players', 'PR rating is 50% match statistics for the position, 30% team impact and 20% competition level.'], ['team', 'Teams', 'Power rating is 50% roster strength, 30% the last finish and 20% league strength.'], ['search', 'Verification', 'Reports and corrections are checked against official sources before they appear.']]
 const FAQ = [['Is Hampas Pinas an official league site?', 'No. It is an independent volleyball hub and is not endorsed by any league or team.'], ['Are the ratings official statistics?', 'No. They are Hampas Pinas’ own index, calculated from the information on each profile.'], ['Do I need an account?', 'News and the Top 20 are open to everyone. A free account opens the member pages.'], ['I found a mistake. What do I do?', 'Send it through Submit a Request with a proof link, and we will email you the result.']]
 const Tiles = ({ items }) => <Grid>{items.map(([icon, title, text]) => <article className="c tile" key={title}><span className="badge"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></article>)}</Grid>
 export const About = () => (<>
@@ -135,7 +134,6 @@ export const About = () => (<>
   <Section title="Mission, vision and goal"><Tiles items={PURPOSE} /></Section>
   <Section title="What we stand for"><Tiles items={VALUES} /></Section>
   <Section title="What you can do here"><Tiles items={FEATURES} /></Section>
-  <Section title="How our rankings work"><Tiles items={HOW} /></Section>
   <Leagues />
   <Section title="Frequently asked"><div className="faq">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></Section>
   <Section title="Contact us" sub="Media, partnerships, athletes and fans are welcome."><p><a className="btn" href={`mailto:${CONTACT_EMAIL}`}><Icon name="send" />{CONTACT_EMAIL}</a></p></Section>

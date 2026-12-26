@@ -12,7 +12,7 @@ export function Teams() {
   const sorted = [...data.teams].sort((a, b) => b.power - a.power)
   const [list, bar] = useFilters(sorted, [['league', 'League'], ['division', 'Division']], 'name', 'Team name')
   return (<div className="rank-page">
-    <PageHero mark="CLUBS" eyebrow="Off season" title="Team Power Ranking" text="Rank numbers follow the league and division you choose." />
+    <PageHero mark="CLUBS" eyebrow="Off season" title="Team Power Ranking"/>
     <div className="page-body">
       {bar}
       <Podium items={list.filter((t) => t.rank <= 3).map((t) => ({ key: t.id, rank: t.rank, img: t.logo, body: <><Link to={`/team/${t.id}`}>{t.name}</Link><small>{t.league} · {t.status}</small><div className="big">{t.power}</div></> }))} />

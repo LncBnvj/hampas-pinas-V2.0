@@ -1,0 +1,31 @@
+/* League cards: same width and height */
+main .grid.leagues{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr}main .grid.leagues>.c{height:auto;min-width:0;overflow-wrap:anywhere}
+@media(max-width:1100px){main .grid.leagues{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){main .grid.leagues{grid-template-columns:1fr}}
+
+/* Player and team profiles: their own layout, separate from the section style of other pages */
+.profile-page{--edge:max(4%,calc((100% - 1400px)/2));background:#ececea}
+.profile-page h1{margin:0 0 4px}.eyebrow{margin:0;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:2px}.note{font-size:13px;margin:14px 0 0}
+.player-hero{position:relative;overflow:hidden;padding:24px var(--edge) 32px;background:linear-gradient(112deg,#ffc700 0 38%,#0a0a0a 38.2%);color:#fff}
+.player-hero .back{color:#0a0a0a}.watermark{position:absolute;right:2%;top:-30px;font:800 clamp(140px,26vw,340px)/1 Archivo;color:#ffffff12;pointer-events:none}
+.player-head{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:center;margin-top:8px}.player-hero .eyebrow{color:#ffc700}
+.team-hero{background:#0a0a0a;color:#fff}.team-hero .cover{display:block;width:100%;height:clamp(160px,24vw,300px);object-fit:cover;background:#ffc700}
+.team-plate{position:relative;margin:-48px var(--edge) 0;padding:20px 28px 28px;background:#0a0a0a;border-top:8px solid #ffc700;border-radius:24px 24px 0 0}
+.team-title{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.team-title>img{width:120px;height:120px;object-fit:contain;border:3px solid #ffc700;border-radius:50%;background:#0a0a0a}.team-title p{margin:0}
+.strip{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:2px}
+.strip li{background:#ffffff14;border-bottom:3px solid #ffc700;padding:12px}.strip b{display:block;font:800 22px Archivo}.strip span{font-size:12px;color:#cfcfcf}
+.dossier{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start;padding:28px var(--edge) 80px}.dossier>*{min-width:0}
+.panel{background:#fff;border-radius:6px;padding:24px;margin-bottom:24px;border:1px solid #d9d9d5}.panel.dark{background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.profile-page .panel>h2{font-size:14px!important;text-transform:uppercase;letter-spacing:2px;border-left:6px solid #ffc700;padding-left:12px;margin:0 0 18px}.profile-page .panel>h2:after{display:none}
+.facts{margin:0}.facts>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed #8888}.facts dt{font-size:13px;opacity:.75}.facts dd{margin:0;font-weight:600;text-align:right}
+.pickers{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px}.pickers select{width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));border-top:1px solid #ddd;border-left:1px solid #ddd}.stats div{padding:14px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}.stats b{display:block;font:800 24px Archivo}.stats span{font-size:12px;color:#555}
+.history{list-style:none;margin:0;padding:0}.history>li{display:grid;grid-template-columns:120px minmax(0,1fr)}.history .when{font-weight:800;font-size:13px;padding-top:2px}
+.history>li>div{position:relative;border-left:3px solid #0a0a0a;padding:0 0 24px 24px}.history>li>div:before{content:"";position:absolute;left:-10px;top:2px;width:17px;height:17px;border-radius:50%;background:#ffc700;border:3px solid #0a0a0a;box-sizing:border-box}
+.history>li:last-child>div{border-color:transparent;padding-bottom:0}.history h3{margin:0 0 4px}.history ul{margin:0;padding-left:18px}
+.profile-page .panel .lineup>.c{flex-basis:calc((100% - 72px)/4)}
+@media(max-width:900px){.dossier{grid-template-columns:minmax(0,1fr)}.player-head{grid-template-columns:minmax(0,1fr)}.player-hero{background:linear-gradient(170deg,#ffc700 0 140px,#0a0a0a 140px)}.profile-page .panel .lineup>.c{flex-basis:calc((100% - 12px)/2)}}
+@media(max-width:600px){.history>li{grid-template-columns:minmax(0,1fr)}.history .when{padding:0 0 4px 27px}.panel{padding:16px}.team-plate{margin-left:0;margin-right:0;border-radius:0;padding:16px}}
+.player-hero{background:linear-gradient(100deg,#ffc700 0 calc(var(--edge) + 180px),#0a0a0a calc(var(--edge) + 181px))}
+.team-hero .cover{object-position:center 40%}
+@media(max-width:900px){.player-hero{background:linear-gradient(170deg,#ffc700 0 140px,#0a0a0a 141px)}}
+.player-hero .back{position:relative;background:#fff;padding:0 16px;border-radius:40px}

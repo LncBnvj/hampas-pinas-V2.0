@@ -1,0 +1,35 @@
+/* Sign in / sign out button */
+.bar nav .btn,.bar nav.open .btn{height:44px;padding:0 22px!important;border-radius:44px;border:2px solid #ffc700!important;gap:8px;white-space:nowrap;transition:background .2s,color .2s}
+.bar nav .btn:hover,.bar nav .btn:focus-visible{background:#0a0a0a;color:#ffc700;box-shadow:none}
+
+/* One back button style everywhere */
+.back,.player-hero .back{display:inline-flex;width:fit-content;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:44px;background:#fff;color:#0a0a0a!important;border:2px solid #0a0a0a;font-weight:600;font-size:14px}
+.back:hover{background:#ffc700}
+.player-hero .back,.team-hero .back{position:absolute;top:16px;left:var(--edge);z-index:2}
+.player-hero{padding-top:76px}.team-hero{position:relative}
+
+/* Search and filters */
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;background:#0a0a0a;color:#fff;border-radius:18px;border-bottom:5px solid #ffc700;padding:18px;margin:0 0 18px}
+.toolbar label{flex:1 1 170px;min-width:0;display:flex;flex-direction:column;gap:6px}.toolbar label.grow{flex:2 1 240px}
+.toolbar .lbl{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#ffc700}
+.toolbar select,.toolbar input{width:100%;height:46px;padding:0 14px;border:0;border-radius:10px;background:#fff;color:#0a0a0a}
+.toolbar .field{position:relative;display:block}.toolbar .field .icon{position:absolute;left:14px;top:14px;color:#555}.toolbar .field input{padding-left:42px}
+.toolbar select:focus-visible,.toolbar input:focus-visible{outline:3px solid #ffc700}
+.reset{height:46px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;background:none;color:#fff;border:1px solid #777;border-radius:10px;font:600 14px Inter;cursor:pointer}.reset:disabled{opacity:.4;cursor:default}
+.toolbar .count{flex-basis:100%;margin:0;font-size:12px;color:#cfcfcf}
+
+/* Rating formula */
+.formula{background:#0a0a0a;color:#fff;border-radius:20px;padding:24px}.equation{margin:0 0 20px;font:800 clamp(15px,1.6vw,19px) Archivo;color:#ffc700}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}.parts label{display:flex;flex-direction:column;gap:8px;background:#fff;color:#0a0a0a;border-radius:12px;padding:18px}
+.parts small{flex:1;color:#555}.parts input{width:100%;height:44px;font:800 20px Archivo;padding:0 12px;border:2px solid #0a0a0a;border-radius:8px}.parts em{font-style:normal;font-size:13px;font-weight:600}
+.weight{align-self:flex-start;background:#ffc700;border-radius:20px;padding:2px 12px;font-weight:800;font-size:13px}
+.result{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0 0;border-top:1px solid #444;padding-top:16px}.result output{font:800 36px Archivo;color:#ffc700}
+
+/* Transfer centre */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.tabs button{background:#fff;border:1px solid #ddd;border-bottom:4px solid #ddd;border-radius:10px;padding:12px;text-align:left;font:600 13px Inter;color:#0a0a0a;cursor:pointer}.tabs b{display:block;font:800 26px Archivo}.tabs button[aria-pressed=true]{background:#0a0a0a;color:#fff;border-color:#ffc700}
+.deals{background:#fff;color:#0a0a0a;border-radius:12px;overflow:hidden;border:1px solid #ddd;margin-bottom:18px}
+.deal{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.8fr) 30px minmax(0,1.8fr) 110px 90px;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid #eee}
+.deal.head{background:#0a0a0a;color:#ffc700;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.deals .hidden-scroll{margin:0}.deals article:hover{background:#fff8dc}
+.who{display:flex;align-items:center;gap:12px;min-width:0}.who img{width:44px;height:44px;border-radius:50%;object-fit:cover}.who b,.who small{display:block}.deal small{color:#666;font-size:12px}.from small,.to small{display:none}.deal time{font-size:12px;color:#555}.empty{padding:20px;margin:0}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;border:1px solid}.badge.confirmed{background:#e3f4e8;color:#146c34}.badge.pending{background:#fff1bf;color:#6b4e00}.badge.rumored{background:#eee;color:#444}
+@media(max-width:800px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.deal.head{display:none}.deal{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.who{grid-column:1/-1}.from small,.to small{display:block}.from,.to{min-width:0}}

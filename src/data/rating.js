@@ -56,7 +56,8 @@ export function scorePlayer(player, teams, leagues) {
   const matchScore = one(breakdown.reduce((sum, x) => sum + x.points, 0))
   // Team impact: 70% the team's last finish (legacy points), 30% share of the league's matches played
   const team = teams.find((t) => t.name === player.team)
-  const fullMatches = fullRun(leagues, played.league || player.league)
+  // the player's matches are compared with her own team's matches this conference; the league number is the fallback
+  const fullMatches = (played === all[0] && Number(team?.played)) || fullRun(leagues, played.league || player.league)
   const teamImpact = one(cap(team ? team.legacy : 50) * 0.7 + cap((played.matches / fullMatches) * 100) * 0.3)
   const league = leagues.find((l) => l.name === (s.league || player.league))
   const competition = one(cap(league ? league.strength : 70))

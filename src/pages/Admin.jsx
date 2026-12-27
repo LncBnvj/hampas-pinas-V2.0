@@ -10,11 +10,11 @@ import LineupBuilder from '../components/LineupBuilder'
 
 const TABS = [['news', 'News and features', 'news'], ['players', 'Players', 'user'], ['teams', 'Teams', 'team'], ['lineup', 'Team lineups', 'trophy'], ['alas', 'Alas roster', 'flag'], ['alasCoaches', 'Alas coaches', 'team'], ['alasAwards', 'Alas awards', 'star'], ['watchlist', 'Watchlist', 'eye'], ['transfers', 'Transfers', 'swap'], ['matches', 'Matches', 'calendar'], ['leagues', 'Leagues', 'trophy'], ['seasons', 'Seasons', 'clock'], ['calendar', 'National calendar', 'calendar'], ['announcements', 'Announcements', 'info'], ['requests', 'Requests', 'send']]
 const GROUPS = [['Inbox', ['requests']], ['People and clubs', ['players', 'teams', 'lineup']], ['National team', ['alas', 'alasCoaches', 'alasAwards', 'calendar']], ['Competitions', ['matches', 'transfers', 'leagues', 'seasons']], ['Content', ['news', 'watchlist', 'announcements']]]
-const HELP = { players: 'New players appear at the top. Ratings are calculated from statistics.', teams: 'Power rating and ceiling are calculated from the roster, legacy points and league.', lineup: 'Choose a team, season and conference, then fill the table.', requests: 'Check the proof, then verify or reject. An email draft opens for the sender.', leagues: 'League strength and matches per conference drive the ratings.' }
+const HELP = { players: 'New players appear at the top. Ratings are calculated from statistics.', teams: 'Power rating and ceiling are calculated from the roster, legacy points and league.', lineup: 'Choose a team, season and conference, then fill the table.', requests: 'Check the proof, then verify or reject. An email draft opens for the sender.', leagues: 'League strength drives the ratings.' }
 const OPTIONS = { pos: POSITIONS, division: ['Women', 'Men'], availability: AVAILABILITY, group: ['Seniors', 'U21', 'U18', 'U16'] }
 const CATEGORIES = { watchlist: ['National prospect', 'Underrated', 'Rising star', 'Elite player', 'Rising team'], news: ['Analysis', 'Roster Moves','Interview', 'Grassroots', 'National team', 'Match recap', 'Scouting report'] }
 // worked out by the formulas, so never typed in
-const AUTO = { players: ['move', 'rating', 'matchScore', 'teamImpact', 'competition'], teams: ['roster', 'strength', 'power', 'ceiling', 'status'] }
+const AUTO = { players: ['move', 'rating', 'matchScore', 'teamImpact', 'competition'], teams: ['roster', 'strength', 'power', 'ceiling', 'status'], leagues: ['matches']}
 const COLUMNS = { players: ['name', 'team', 'pos', 'rating'], teams: ['name', 'league', 'power', 'ceiling'], watchlist: ['name', 'category', 'league'], transfers: ['player', 'from', 'to', 'status'], requests: ['type', 'subject', 'email', 'details', 'status'] }
 const FILTERS = { players: ['team', 'pos'], teams: ['league', 'division'], watchlist: ['category', 'league'], transfers: ['status', 'league'], requests: ['type', 'status'], news: ['category', 'league'], alas: ['group', 'pos'] }
 // fields that are edited as tables instead of typed with separators
@@ -29,7 +29,7 @@ const label = (k) => LABELS[k] || k[0].toUpperCase() + k.slice(1)
 const LONG = ['bio', 'body', 'summary', 'details', 'conferences', 'about']
 const IMG = ['img', 'img2', 'img3', 'img4', 'logo', 'thumbnail']
 // columns offered in bulk add
-const BULK = { players: ['name', 'team', 'league', 'pos', 'jersey', 'birthdate', 'height', 'spike', 'block'], teams: ['name', 'league', 'division', 'coach', 'venue', 'legacy'], leagues: ['name', 'level', 'strength', 'matches'], seasons: ['name'], transfers: ['player', 'pos', 'from', 'to', 'league', 'status', 'date'], matches: ['date', 'league', 'teamA', 'teamB', 'venue', 'score', 'video'], alas: ['name', 'group', 'pos', 'jersey', 'team', 'role'], watchlist: ['name', 'category', 'league', 'summary'], news: ['title', 'category', 'league', 'date', 'summary'], calendar: ['title', 'date', 'venue', 'website'], alasAwards: ['award', 'group', 'competition', 'year', 'recipient'] }
+const BULK = { players: ['name', 'team', 'league', 'pos', 'jersey', 'birthdate', 'height', 'spike', 'block'], teams: ['name', 'league', 'division', 'coach', 'venue', 'legacy'], leagues: ['name', 'level', 'strength'], seasons: ['name'], transfers: ['player', 'pos', 'from', 'to', 'league', 'status', 'date'], matches: ['date', 'league', 'teamA', 'teamB', 'venue', 'score', 'video'], alas: ['name', 'group', 'pos', 'jersey', 'team', 'role'], watchlist: ['name', 'category', 'league', 'summary'], news: ['title', 'category', 'league', 'date', 'summary'], calendar: ['title', 'date', 'venue', 'website'], alasAwards: ['award', 'group', 'competition', 'year', 'recipient'] }
 
 const toRows = (text = '', n) => (text ? String(text).split('\n').map((l) => l.split('|').map((c, i, all) => c.replace(i ? /^ / : /^$/, '').replace(i < all.length - 1 ? / $/ : /^$/, ''))) : []).map((r) => Array.from({ length: n }, (_, i) => r[i] ?? ''))
 const toText = (rows) => rows.map((r) => r.map((c) => String(c ?? '').replace(/[|\n]/g, ' ')).join(' | ')).join('\n')
@@ -54,6 +54,7 @@ export default function Admin() {
     if (k === 'category') return CATEGORIES[key]
     if (k === 'league') return leagueNames
     if (k === 'team' && key === 'players') return data.teams.map((t) => t.name)
+    if (k === 'team' && key === 'players') return [...data.teams.map((t) => t.name), 'Free agent']
     return OPTIONS[k]
   }
   const teamNames = data.teams.map((t) => t.name)

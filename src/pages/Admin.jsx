@@ -53,7 +53,6 @@ export default function Admin() {
     if (k === 'role') return key === 'alas' ? ['Best seven', 'Pool'] : null
     if (k === 'category') return CATEGORIES[key]
     if (k === 'league') return leagueNames
-    if (k === 'team' && key === 'players') return data.teams.map((t) => t.name)
     if (k === 'team' && key === 'players') return [...data.teams.map((t) => t.name), 'Free agent']
     return OPTIONS[k]
   }

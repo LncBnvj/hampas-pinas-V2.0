@@ -24,7 +24,7 @@ const TABLES = {
   history: ['Team history', ['Year', 'Achievements (separate with ;)']],
   awards: ['Awards', ['Award', 'League', 'Year']],
 }
-const LABELS = { img: 'Photo', img2: 'Photo 2', img3: 'Photo 3', img4: 'Photo 4', logo: 'Logo', thumbnail: 'Video picture', pos: 'Position', bio: 'Biography', matchScore: 'Match statistics score', teamImpact: 'Team impact score', competition: 'Competition level score', teamA: 'Team A', teamB: 'Team B', video: 'YouTube link', website: 'Official page link', spike: 'Spike reach', block: 'Block reach', jersey: 'Jersey no.', legacy: 'Legacy points (last finish, 0 to 100)', roster: 'Roster strength', rating: 'PR rating', power: 'Power rating', strength: 'League strength (0 to 100)', matches: 'Matches in a full conference', conferences: 'Conference names, one per line',played: 'Matches played this conference'}
+const LABELS = { img: 'Photo', img2: 'Photo 2', img3: 'Photo 3', img4: 'Photo 4', logo: 'Logo', thumbnail: 'Video picture', pos: 'Position', bio: 'Biography', matchScore: 'Match statistics score', teamImpact: 'Team impact score', competition: 'Competition level score', teamA: 'Team A', teamB: 'Team B', video: 'YouTube link', website: 'Official page link', spike: 'Spike reach', block: 'Block reach', jersey: 'Jersey no.', legacy: 'Legacy points (last finish, 0 to 100)', roster: 'Roster strength', rating: 'PR rating', power: 'Power rating', strength: 'League strength (0 to 100)', conferences: 'Conference names, one per line',played: 'Matches played this conference'}
 const label = (k) => LABELS[k] || k[0].toUpperCase() + k.slice(1)
 const LONG = ['bio', 'body', 'summary', 'details', 'conferences', 'about']
 const IMG = ['img', 'img2', 'img3', 'img4', 'logo', 'thumbnail']

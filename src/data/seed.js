@@ -1,7 +1,7 @@
 // All figures here are SAMPLE data. Replace them with verified information.
 export const LEAGUES = ['PVL', 'UAAP', 'NCAA', 'Spikers’ Turf', 'Shakey’s Super League']
 export const SEASONS = ['2026', '2025', '2024']
-export const CONFERENCES = ['PVL All-Filipino', 'PVL Reinforced', 'PVL Invitational', 'UAAP', 'NCAA', 'Spikers’ Turf', 'Shakey’s Super League']
+export const CONFERENCES = ['Philippine Grand Championship', 'PVL Reinforced', 'PVL Invitational', 'UAAP', 'NCAA', 'Spikers’ Turf', 'Shakey’s Super League']
 export const STAT_KEYS = ['Matches', 'Sets', 'Points', 'Attack kills', 'Attack success %', 'Kill blocks', 'Service aces', 'Digs', 'Excellent sets', 'Reception %', 'Errors', 'Points per set']
 const statLine = (league, conference, n, i, pos) => {
   const q = 1.02 - i * 0.0018 - (5 - n) * 0.01

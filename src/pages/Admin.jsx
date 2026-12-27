@@ -24,7 +24,7 @@ const TABLES = {
   history: ['Team history', ['Year', 'Achievements (separate with ;)']],
   awards: ['Awards', ['Award', 'League', 'Year']],
 }
-const LABELS = { img: 'Photo', img2: 'Photo 2', img3: 'Photo 3', img4: 'Photo 4', logo: 'Logo', thumbnail: 'Video picture', pos: 'Position', bio: 'Biography', matchScore: 'Match statistics score', teamImpact: 'Team impact score', competition: 'Competition level score', teamA: 'Team A', teamB: 'Team B', video: 'YouTube link', website: 'Official page link', spike: 'Spike reach', block: 'Block reach', jersey: 'Jersey no.', legacy: 'Legacy points (last finish, 0 to 100)', roster: 'Roster strength', rating: 'PR rating', power: 'Power rating', strength: 'League strength (0 to 100)', matches: 'Matches in a full conference', conferences: 'Conference names, one per line' }
+const LABELS = { img: 'Photo', img2: 'Photo 2', img3: 'Photo 3', img4: 'Photo 4', logo: 'Logo', thumbnail: 'Video picture', pos: 'Position', bio: 'Biography', matchScore: 'Match statistics score', teamImpact: 'Team impact score', competition: 'Competition level score', teamA: 'Team A', teamB: 'Team B', video: 'YouTube link', website: 'Official page link', spike: 'Spike reach', block: 'Block reach', jersey: 'Jersey no.', legacy: 'Legacy points (last finish, 0 to 100)', roster: 'Roster strength', rating: 'PR rating', power: 'Power rating', strength: 'League strength (0 to 100)', matches: 'Matches in a full conference', conferences: 'Conference names, one per line',played: 'Matches played this conference'}
 const label = (k) => LABELS[k] || k[0].toUpperCase() + k.slice(1)
 const LONG = ['bio', 'body', 'summary', 'details', 'conferences', 'about']
 const IMG = ['img', 'img2', 'img3', 'img4', 'logo', 'thumbnail']
@@ -104,7 +104,7 @@ export default function Admin() {
   const details = item && group('Details', fields.filter((k) => !(k in TABLES) && !IMG.includes(k)))
   const pictures = item && group('Pictures', fields.filter((k) => IMG.includes(k)))
   const rating = auto && tab === 'players' && <div key="rating">
-    <div className="scores"><p><b>{auto.matchScore}</b>Match statistics<small>Half of the rating. See the breakdown below.</small></p><p><b>{auto.teamImpact}</b>Team impact<small>70% team legacy points, 30% matches played: {auto.matchesPlayed} of {auto.fullMatches}. Change the {auto.fullMatches} under Leagues.</small></p><p><b>{auto.competition}</b>Competition level<small>The league’s strength, set under Leagues.</small></p><p className="total"><b>{auto.rating}</b>PR rating<small>50% + 30% + 20% of the three scores.</small></p></div>
+    <div className="scores"><p><b>{auto.matchScore}</b>Match statistics<small>Half of the rating. See the breakdown below.</small></p><p><b>{auto.teamImpact}</b>Team impact<small>70% team legacy points, 30% matches played: {auto.matchesPlayed} of {auto.fullMatches}. Set the team’s matches under Teams.  </small></p><p><b>{auto.competition}</b>Competition level<small>The league’s strength, set under Leagues.</small></p><p className="total"><b>{auto.rating}</b>PR rating<small>50% + 30% + 20% of the three scores.</small></p></div>   
     {auto.held && <p className="notice">Missed most of the latest conference, so match statistics come from {auto.held}.</p>}
     <h4>How match statistics is computed for a {item.pos}</h4>
     <div className="sheet-scroll"><table className="explain"><thead><tr><th>Skill</th><th>This player</th><th>Elite mark</th><th>Skill score</th><th>Weight</th><th>Adds</th></tr></thead>

@@ -17,10 +17,10 @@ export const POSITION_WEIGHTS = {
 }
 export const ELITE = {
   Setter:           { attack: 35, points: 2.0, blocks: 0.5,  aces: 0.35, sets: 7,   digs: 2.5                },
-  'Outside Hitter': { attack: 42, points: 4.8, blocks: 0.45, aces: 0.35, sets: 0.5, digs: 3,   reception: 50 },
-  Opposite:         { attack: 44, points: 5.2, blocks: 0.6,  aces: 0.35, sets: 0.5, digs: 1.8, reception: 40 },
-  'Middle Blocker': { attack: 40, points: 3.2, blocks: 0.8,  aces: 0.3,  sets: 0.5, digs: 1.0                },
-  Libero:           { attack: 40, points: 1,   blocks: 1,    aces: 1,    sets: 1.5, digs: 5,   reception: 60 },
+  'Outside Hitter': { attack: 42, points: 4.8, blocks: 0.45, aces: 0.35, sets: 0.3, digs: 3,   reception: 50 },
+  Opposite:         { attack: 44, points: 5.2, blocks: 0.6,  aces: 0.35, sets: 0.3, digs: 1.8, reception: 40 },
+  'Middle Blocker': { attack: 40, points: 3.2, blocks: 0.8,  aces: 0.3,  sets: 0.3, digs: 1.0                },
+  Libero:           { attack: 40, points: 1,   blocks: 1,    aces: 1,    sets: 0.7, digs: 5,   reception: 60 },
 }
 export const CEILINGS = [[85, 'Champion'], [78, 'Finalist'], [70, 'Semi Finalist'], [60, 'Quarterfinalist'], [0, 'Developing']]
 export const CONTENDER_FROM = 80

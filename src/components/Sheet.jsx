@@ -18,10 +18,37 @@ export default function Sheet({ columns, rows, onChange, id }) {
     })
     onChange(next)
   }
+  // Arrow keys move between boxes. Left/right move once the cursor is at the edge of the text
+  // (or the whole text is selected); up/down and Enter move between rows.
+  const navigate = (e) => {
+    const box = e.target
+    if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || !box.matches('input, select')) return
+    const isSelect = box.tagName === 'SELECT'
+    // up and down still pick from a dropdown or a list of suggestions
+    if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && (isSelect || box.hasAttribute('list'))) return
+    const grid = [...e.currentTarget.rows].map((tr) => [...tr.querySelectorAll('td input, td select')])
+    let r = grid.findIndex((row) => row.includes(box))
+    let c = grid[r].indexOf(box)
+    const all = !isSelect && box.selectionStart === 0 && box.selectionEnd === box.value.length
+    if (e.key === 'ArrowLeft') {
+      if (!isSelect && !all && box.selectionEnd > 0) return
+      c -= 1
+      if (c < 0) { r -= 1; c = grid[r]?.length - 1 }
+    } else if (e.key === 'ArrowRight') {
+      if (!isSelect && !all && box.selectionStart < box.value.length) return
+      c += 1
+      if (c >= grid[r].length) { r += 1; c = 0 }
+    } else if (e.key === 'ArrowUp') r -= 1
+    else if (e.key === 'ArrowDown' || e.key === 'Enter') r += 1
+    else return
+    e.preventDefault() // also stops Enter from saving the whole form
+    const next = grid[r]?.[c]
+    if (next) { next.focus(); next.select?.() }
+  }
   return (<div className="sheet-editor">
     <div className="sheet-scroll"><table>
       <thead><tr><th>#</th>{columns.map((c) => <th key={c.label}>{c.label}</th>)}<th>Order / remove</th></tr></thead>
-      <tbody>{rows.map((row, r) => <tr key={r}><td className="rowno">{r + 1}</td>{columns.map((col, c) => <td key={col.label}>
+      <tbody onKeyDown={navigate}>{rows.map((row, r) => <tr key={r}><td className="rowno">{r + 1}</td>{columns.map((col, c) => <td key={col.label}>
         {col.calc
           ? <output title="Calculated automatically">{col.calc(row)}</output>
           : col.options

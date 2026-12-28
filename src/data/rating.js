@@ -9,10 +9,10 @@
 export const SKILLS = ['attack', 'points', 'blocks', 'aces', 'sets', 'digs', 'reception', 'errors']
 export const POSITION_WEIGHTS = {
   //                  attack      points      blocks      aces       sets        digs        reception      errors
-  Setter:           { attack: 5,  points: 6,  blocks: 10, aces: 10,  sets: 50,   digs: 11,                  errors: 8 },
+  Setter:           { attack: 5,  points: 8,  blocks: 10, aces: 8,   sets: 50,   digs: 11,                  errors: 8 },
   'Outside Hitter': { attack: 25, points: 22, blocks: 8,  aces: 7,   sets: 1,    digs: 13,   reception: 20, errors: 4 },
-  Opposite:         { attack: 29, points: 30, blocks: 16, aces: 9,   sets: 1,    digs: 8,    reception: 2,  errors: 5 },
-  'Middle Blocker': { attack: 23, points: 20, blocks: 38, aces: 9,   sets: 1,    digs: 4,                   errors: 5 },
+  Opposite:         { attack: 29, points: 32, blocks: 16, aces: 7,   sets: 1,    digs: 8,    reception: 2,  errors: 5 },
+  'Middle Blocker': { attack: 23, points: 20, blocks: 40, aces: 7,   sets: 1,    digs: 4,                   errors: 5 },
   Libero:           { attack: 0,  points: 0,  blocks: 0,  aces: 0,   sets: 2,    digs: 45,   reception: 45, errors: 8 },
 }
 export const ELITE = {

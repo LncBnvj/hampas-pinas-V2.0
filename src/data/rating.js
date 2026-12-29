@@ -9,18 +9,18 @@
 export const SKILLS = ['attack', 'points', 'blocks', 'aces', 'sets', 'digs', 'reception', 'errors']
 export const POSITION_WEIGHTS = {
   //                  attack      points      blocks      aces       sets        digs        reception      errors
-  Setter:           { attack: 5,  points: 8,  blocks: 10, aces: 8,   sets: 50,   digs: 11,                  errors: 8 },
+  Setter:           { attack: 10, points: 10, blocks: 10, aces: 10,   sets: 45,  digs: 8,                   errors: 7 },
   'Outside Hitter': { attack: 25, points: 23, blocks: 10, aces: 7,               digs: 10,   reception: 20, errors: 5 },
   Opposite:         { attack: 30, points: 32, blocks: 16, aces: 7,               digs: 8,    reception: 2,  errors: 5 },
   'Middle Blocker': { attack: 24, points: 20, blocks: 40, aces: 7,               digs: 4,                   errors: 5 },
-  Libero:           { attack: 0,  points: 0,  blocks: 0,  aces: 0,   sets: 2,    digs: 45,   reception: 45, errors: 8 },
+  Libero:           {                                                sets: 2,    digs: 45,   reception: 45, errors: 8 },
 }
 export const ELITE = {
   Setter:           { attack: 35, points: 2.0, blocks: 0.5,  aces: 0.35, sets: 6.5, digs: 2.5                },
   'Outside Hitter': { attack: 42, points: 5.0, blocks: 0.45, aces: 0.35,            digs: 3,   reception: 50 },
   Opposite:         { attack: 44, points: 5.2, blocks: 0.6,  aces: 0.35,            digs: 1.8, reception: 40 },
   'Middle Blocker': { attack: 40, points: 3.5, blocks: 0.8,  aces: 0.3,             digs: 1.0                },
-  Libero:           { attack: 40, points: 1,   blocks: 1,    aces: 1,    sets: 0.4, digs: 5,   reception: 60 },
+  Libero:           {                                                    sets: 0.4, digs: 5,   reception: 60 },
 }
 export const CEILINGS = [[85, 'Champion'], [78, 'Finalist'], [70, 'Semi Finalist'], [60, 'Quarterfinalist'], [0, 'Developing']]
 export const CONTENDER_FROM = 80

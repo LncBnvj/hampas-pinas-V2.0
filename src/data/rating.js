@@ -16,7 +16,7 @@ export const POSITION_WEIGHTS = {
   Libero:           { attack: 0,  points: 0,  blocks: 0,  aces: 0,   sets: 2,    digs: 45,   reception: 45, errors: 8 },
 }
 export const ELITE = {
-  Setter:           { attack: 35, points: 2.0, blocks: 0.5,  aces: 0.35, sets: 7,   digs: 2.5                },
+  Setter:           { attack: 35, points: 2.0, blocks: 0.5,  aces: 0.35, sets: 6.5, digs: 2.5                },
   'Outside Hitter': { attack: 42, points: 4.8, blocks: 0.45, aces: 0.35,            digs: 3,   reception: 50 },
   Opposite:         { attack: 44, points: 5.2, blocks: 0.6,  aces: 0.35,            digs: 1.8, reception: 40 },
   'Middle Blocker': { attack: 40, points: 3.2, blocks: 0.8,  aces: 0.3,             digs: 1.0                },

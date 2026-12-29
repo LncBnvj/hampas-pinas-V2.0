@@ -4,7 +4,7 @@ import { POSITIONS } from '../data/seed'
 import Icon from '../components/Icon'
 import PlayerPopup from '../components/PlayerPopup'
 
-const GROUPS = ['Seniors', 'U21', 'U18', 'U16']
+const GROUPS = ['Seniors', 'U17']
 // Court order: front row left to right, then back row. Opposite roles sit diagonally.
 const SLOTS = ['Outside Hitter', 'Middle Blocker', 'Opposite', 'Setter', 'Middle Blocker', 'Outside Hitter', 'Libero']
 

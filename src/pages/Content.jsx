@@ -129,7 +129,7 @@ export const About = () => (<>
   <Section title="Our story"><div className="story">
     <div><p>Created for fans, athletes and stakeholders alike, Hampas Pinas bridges the gap between the game on the court and the community that lives and breathes it.</p><p>We cover every level, from grassroots and collegiate competitions to professional leagues and national team campaigns. Through scouting reports and rankings, we present volleyball as a growing movement.</p>
       <blockquote>More than a media platform, Hampas Pinas is a community where Filipino volleyball is celebrated on a global stage.</blockquote></div>
-    <img src="public\images\About.png" alt="" />
+    <img src="/images/About.png" alt="" />
   </div></Section>
   <Section title="Mission, vision and goal"><Tiles items={PURPOSE} /></Section>
   <Section title="What we stand for"><Tiles items={VALUES} /></Section>

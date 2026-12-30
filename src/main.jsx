@@ -1,6 +1,8 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
+
 import App from './App'
 import { Store } from './context/Store'
 import './design.css'
@@ -16,4 +18,4 @@ import './admin.css'
 import './hero.css'
 import './auth.css'
 import './finish.css'
-createRoot(document.getElementById('root')).render(<BrowserRouter><Store><App /></Store></BrowserRouter>)
+createRoot(document.getElementById('root')).render(<BrowserRouter><Store><App /><Analytics /></Store></BrowserRouter>)

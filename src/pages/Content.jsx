@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useStore } from '../context/Store'
 import { Section, Card, Grid, Table, Pic, useFilters, Leagues, Back } from '../components/ui'
 import Icon from '../components/Icon'
+import Comments from '../components/Comments'
 import { CONTACT_EMAIL } from '../config'
 import { STAT_KEYS, POSITIONS } from '../data/seed'
 import { PageHero } from '../components/Page'
@@ -44,7 +45,7 @@ export function Article() {
   const a = (type === 'news' || user) && ['news', 'watchlist', 'announcements'].includes(type) && data[type].find((x) => String(x.id) === id)
   if (!a) return <Section title="Article not available" sub="It may be for members only." />
   const back = { news: ['/features', 'Back to Features'], watchlist: ['/watchlist', 'Back to Watchlist'], announcements: ['/', 'Back to Home'] }[type]
-  return (<><Section><h1>{a.title || a.name}</h1><p>{type === 'announcements' ? 'Member announcement' : `${a.category} · ${a.league}`}</p></Section><Section><article style={{ maxWidth: 760, margin: 'auto' }}>{a.img && <Pic src={a.img} />}<div className="pre">{a.body}</div><Back to={back[0]}>{back[1]}</Back></article></Section></>)
+  return (<><Section><h1>{a.title || a.name}</h1><p>{type === 'announcements' ? 'Member announcement' : `${a.category} · ${a.league}`}</p></Section><Section><article style={{ maxWidth: 760, margin: 'auto' }}>{a.img && <Pic src={a.img} />}<div className="pre">{a.body}</div><Back to={back[0]}>{back[1]}</Back></article>{type === 'news' && <Comments key={a.id} articleId={a.id} />}</Section></>)
 }
 const STATUS = ['Confirmed', 'Pending', 'Rumored']
 export function Transfers() {

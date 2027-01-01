@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { useStore } from '../context/Store'
 import Icon from '../components/Icon'
 
@@ -13,13 +13,14 @@ export const TeamInput = ({ value, onChange }) => {
 export default function SignIn({ mode = 'signin' }) {
   const signup = mode === 'signup'
   const { auth, user } = useStore()
+  const { state } = useLocation() // set when someone came here from a discussion
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', team: '' })
   const [show, setShow] = useState(false)
   const [keep, setKeep] = useState(true)
   const [error, setError] = useState('')
   const [sent, setSent] = useState('')
   const [busy, setBusy] = useState(false)
-  if (user) return <Navigate to="/" replace />
+  if (user) return <Navigate to={state?.from || '/'} replace />
   const set = (key, value) => { setForm((f) => ({ ...f, [key]: value })); setError('') }
   const field = (key) => ({ name: key, value: form[key], onChange: (e) => set(key, e.target.value) })
   const run = async (task) => { setBusy(true); setError(''); try { await task() } catch (problem) { setError(problem.message) } setBusy(false) }
@@ -41,7 +42,7 @@ export default function SignIn({ mode = 'signin' }) {
       {sent ? (<div className="sent-box" role="status"><span className="lock"><Icon name="send" size={28} /></span><h1>Check your email</h1>
         <p>We sent a confirmation link to <b>{sent}</b>. Open it to finish creating your account. If you already have an account with this email, sign in or reset your password instead.</p>
         <button className="btn" disabled={busy} onClick={() => run(() => auth.resend(sent))}>Send it again</button>{error && <p className="error">{error}</p>}<p><Link to="/signin" onClick={() => setSent('')}>Back to sign in</Link></p></div>) : (<>
-        <nav aria-label="Account"><Link className={signup ? '' : 'on'} to="/signin">Sign in</Link><Link className={signup ? 'on' : ''} to="/signup">Create account</Link></nav>
+        <nav aria-label="Account"><Link className={signup ? '' : 'on'} to="/signin" state={state}>Sign in</Link><Link className={signup ? 'on' : ''} to="/signup" state={state}>Create account</Link></nav>
         <h1>{signup ? 'Create your account' : 'Sign in'}</h1>
         <button type="button" className="google" onClick={() => { auth.keep(keep); run(auth.google) }}><span aria-hidden="true">G</span>{signup ? 'Sign up with Google' : 'Sign in with Google'}</button>
         <p className="or"><span>or use your email</span></p>

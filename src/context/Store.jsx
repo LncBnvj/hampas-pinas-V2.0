@@ -11,9 +11,9 @@ const check = ({ data, error }) => { if (error) throw new Error(error.message); 
 // visitors only receive what Row Level Security allows, with ratings left out
 const visitorContent = (rows) => ({ ...SEED, players: publicPlayers(SEED), teams: [], lineup: [], alas: [], alasCoaches: [], alasAwards: [], watchlist: [], transfers: [], announcements: [], requests: [], ...rows, ...(rows.publicPlayers ? { players: rows.publicPlayers } : {}) })
 // pictures are made smaller before they are stored
-const shrink = async (file) => {
+const shrink = async (file, max = 1400) => {
   const image = await createImageBitmap(file)
-  const scale = Math.min(1, 1400 / Math.max(image.width, image.height))
+  const scale = Math.min(1, max / Math.max(image.width, image.height))
   const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(image.width * scale), height: Math.round(image.height * scale) })
   canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
   return new Promise((ok) => canvas.toBlob(ok, 'image/webp', 0.86))
@@ -55,7 +55,7 @@ export function Store({ children }) {
   }, [userId])
 
   const meta = session?.user?.user_metadata || {}
-  const user = session ? { name: admin ? 'Admin' : meta.name || meta.full_name || session.user.email, email: session.user.email, team: meta.team || '', role: admin ? 'admin' : 'member' } : null
+  const user = session ? { id: session.user.id, avatar: meta.hp_avatar || meta.avatar_url || meta.picture || '', name: admin ? 'Admin' : meta.name || meta.full_name || session.user.email, email: session.user.email, team: meta.team || '', role: admin ? 'admin' : 'member' } : null
   // a first Google sign-in has to be confirmed before it becomes a member
   const needsConfirm = !!session && session.user.app_metadata?.provider === 'google' && !meta.accepted_terms && !admin
 
@@ -121,12 +121,22 @@ export function Store({ children }) {
     check(await need().storage.from('pictures').upload(name, blob, { contentType: blob.type, cacheControl: '31536000' }))
     return supabase.storage.from('pictures').getPublicUrl(name).data.publicUrl
   }
+  // a member's own profile photo, shown beside their comments
+  const uploadAvatar = async (file) => {
+    const blob = await shrink(file, 256)
+    const folder = session.user.id, name = `photo-${Date.now()}.${blob.type.split('/')[1]}`
+    const bucket = need().storage.from('avatars')
+    check(await bucket.upload(`${folder}/${name}`, blob, { contentType: blob.type, cacheControl: '31536000' }))
+    check(await supabase.auth.updateUser({ data: { hp_avatar: bucket.getPublicUrl(`${folder}/${name}`).data.publicUrl } }))
+    const old = check(await bucket.list(folder)).filter((f) => f.name !== name).map((f) => `${folder}/${f.name}`)
+    if (old.length) await bucket.remove(old)
+  }
   // used by "Restore backup" and "Clear sample content"
   const restore = (saved) => {
     const fixed = JSON.parse(JSON.stringify(saved).replace(/"images\//g, '"/images/'))
     const changes = Object.fromEntries(Object.keys(SEED).filter((k) => k !== 'requests' && Array.isArray(fixed[k])).map((k) => [k, fixed[k]]))
     apply({ ...latest.current, ...changes }); publish({ ...changes })
   }
-  const value = { data: members, user, auth, signOut, needsConfirm, recovering, save, addMany, replaceWhere, move, remove, submitRequest, uploadImage, restore }
+  const value = { data: members, user, auth, signOut, needsConfirm, recovering, save, addMany, replaceWhere, move, remove, submitRequest, uploadImage, uploadAvatar, restore }
   return <Ctx.Provider value={value}>{!ready ? <p className="boot" role="status">Loading…</p> : <>{failed && <p className="boot error" role="alert">The database could not be reached: {failed}</p>}{children}</>}</Ctx.Provider>
 }

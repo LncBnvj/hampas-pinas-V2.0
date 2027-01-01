@@ -18,4 +18,5 @@ import './admin.css'
 import './hero.css'
 import './auth.css'
 import './finish.css'
+import './comments.css'
 createRoot(document.getElementById('root')).render(<BrowserRouter><Store><App /><Analytics /></Store></BrowserRouter>)

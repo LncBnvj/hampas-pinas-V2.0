@@ -30,6 +30,13 @@ Environment Variables, and deploy. `vercel.json` handles page addresses and secu
 
 Admin sign-in is at `/admin-login` (not linked on the site).
 
+## Comments on Features
+
+Signed-in members can comment and reply under every Feature; visitors can only read. The rules (who may
+post, 1,000 characters, 10 posts per 5 minutes, who may delete) are enforced in `supabase/schema.sql`, so
+**run that file again in the SQL Editor before deploying this version**. Members delete their own comments;
+sign in as admin to delete any comment. Admin > Download backup does not include comments or profile photos.
+
 ## Updating, analytics and paid plans
 
 - After an update, run `supabase/schema.sql` again in the SQL Editor (it is safe to repeat).

@@ -7,10 +7,7 @@
 .mo-hero .mo-kicker,.mo-kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#ffc700}
 .mo-hero .outline{color:#fff;border-color:#ffffff55;background:transparent}
 .mo-ball{display:flex;flex-direction:column;align-items:center;min-width:0}
-.mo-sphere{width:100%;max-width:460px;aspect-ratio:1;animation:mo-float 3.6s ease-in-out infinite alternate}
-.mo-ball i{width:55%;max-width:280px;height:30px;margin-top:20px;border-radius:50%;background:radial-gradient(closest-side,#ffc70066,transparent);animation:mo-floor 3.6s ease-in-out infinite alternate}
 @keyframes mo-float{from{transform:translateY(10px)}to{transform:translateY(-14px)}}
-@keyframes mo-floor{to{scale:.75;opacity:.5}}
 .mo-marquee{overflow:hidden;background:linear-gradient(90deg,#07090f,#14244a,#07090f);border-block:1px solid #ffc70055;padding:18px 0}
 .mo-marquee>div{display:flex;width:max-content;animation:mo-run 160s linear infinite}
 .mo-marquee span{display:flex;align-items:center;white-space:nowrap;font:600 15px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e8ecf5}
@@ -39,3 +36,30 @@ main .c img{transition:scale .6s cubic-bezier(.16,1,.3,1)}main .c:hover img{scal
 @keyframes mo-run{to{transform:translateX(-50%)}}
 @media(max-width:800px){.mo-hero{grid-template-columns:1fr;text-align:center}.mo-hero .cta{justify-content:center}.mo-sphere{max-width:320px}}
 @media(prefers-reduced-motion:reduce){.mo-marquee>div,.mo-copy h1 span,.mo-copy mark,.mo-sphere,.mo-ball i{animation:none}main .c,main .c img{transition:none}}
+
+
+/* arena: spotlights, dust, orbit of light, shimmer */
+.mo-hero{position:relative;overflow:hidden;min-height:520px}
+.mo-copy,.mo-ball{position:relative;z-index:1}
+.mo-hero:before,.mo-hero:after{content:"";position:absolute;top:-10%;width:46%;height:120%;pointer-events:none;background:linear-gradient(#fff3c42e,transparent 80%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(14px);transform-origin:50% 0;animation:mo-sweep 9s ease-in-out infinite alternate}
+.mo-hero:before{left:2%}.mo-hero:after{right:2%;animation-delay:-9s}
+@keyframes mo-sweep{from{rotate:-16deg}to{rotate:16deg}}
+.mo-dust{position:absolute;inset:0;pointer-events:none}
+.mo-dust b{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:#ffd84d;box-shadow:0 0 10px 2px #ffc70088;opacity:0;animation:mo-dust linear infinite}
+@keyframes mo-dust{15%{opacity:.8}to{transform:translateY(-560px);opacity:0}}
+.mo-stage{position:relative;width:100%;max-width:540px;display:grid;place-items:center}
+.mo-sphere{position:relative;width:82%;aspect-ratio:1;animation:mo-float 3.6s ease-in-out infinite alternate}
+.mo-halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#ffc70055,#ffc70014 65%,transparent);animation:mo-breathe 4s ease-in-out infinite alternate}
+@keyframes mo-breathe{to{scale:1.12;opacity:.6}}
+@property --mo-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.mo-ring{position:absolute;left:0;right:0;top:33%;height:34%;rotate:-16deg;pointer-events:none;border-radius:50%;background:conic-gradient(from var(--mo-a),#ffc70022,#ffc70022 45%,#ffc700 82%,#fff 90%,#ffc70022 93%);-webkit-mask:radial-gradient(closest-side,transparent 95%,#000 96% 99%,transparent);mask:radial-gradient(closest-side,transparent 95%,#000 96% 99%,transparent);animation:mo-orbit 4s linear infinite}
+.mo-ring.front{clip-path:inset(50% 0 0 0)}
+@keyframes mo-orbit{to{--mo-a:360deg}}
+.mo-chip{position:absolute;padding:8px 16px;border:1px solid #ffc70066;border-radius:99px;background:#ffffff12;backdrop-filter:blur(8px);font:700 12px Inter,sans-serif;letter-spacing:.14em;color:#fff;animation:mo-float 4.5s ease-in-out infinite alternate}
+.mo-chip:nth-of-type(1){top:10%;left:2%}.mo-chip:nth-of-type(2){top:20%;right:0;animation-delay:-1.5s}.mo-chip:nth-of-type(3){bottom:8%;left:10%;animation-delay:-3s}
+.mo-floor{width:55%;max-width:300px;height:30px;border-radius:50%;background:radial-gradient(closest-side,#ffc70077,transparent);animation:mo-floor 3.6s ease-in-out infinite alternate}
+@keyframes mo-floor{to{scale:.75;opacity:.5}}
+.mo-hero .mo-copy h1 mark{padding-bottom:.08em;background:linear-gradient(100deg,#ffc700 40%,#fff7d1 50%,#ffc700 60%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mo-in .9s .12s cubic-bezier(.16,1,.3,1) both,mo-shine 6s 1.5s linear infinite}
+@keyframes mo-shine{40%,to{background-position:0 0}}
+@media(max-width:800px){.mo-stage{max-width:340px}}
+@media(prefers-reduced-motion:reduce){.mo-hero:before,.mo-hero:after,.mo-hero *{animation:none!important}}

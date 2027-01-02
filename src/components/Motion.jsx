@@ -66,11 +66,20 @@ function Sphere() {
     return () => { cancelAnimationFrame(frame); watch.disconnect() }
   }, [])
   const move = (e) => { const r = e.currentTarget.getBoundingClientRect(); tilt.current = [(e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5] }
-  return (<div className="mo-ball" aria-hidden="true"><canvas ref={ref} className="mo-sphere" width="560" height="560" onPointerMove={move} /><i /></div>)
+  return (<div className="mo-ball" aria-hidden="true">
+    <div className="mo-stage">
+      <i className="mo-halo" /><i className="mo-ring" />
+      <canvas ref={ref} className="mo-sphere" width="560" height="560" onPointerMove={move} />
+      <i className="mo-ring front" />
+      {['PVL', 'UAAP', 'NCAA'].map((league) => <span key={league} className="mo-chip">{league}</span>)}
+    </div>
+    <i className="mo-floor" />
+  </div>)
 }
 
 export function Hero({ kicker, title, name, sub, children }) {
   return (<div className="mo-hero">
+    <div className="mo-dust" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <b key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${-i * 1.3}s`, animationDuration: `${9 + (i % 7)}s`, scale: `${0.5 + (i % 4) * 0.3}` }} />)}</div>
     <div className="mo-copy">
       <p className="mo-kicker">{kicker}</p>
       <h1><span>{title}</span><mark>{name}</mark></h1>
